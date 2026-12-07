@@ -1,22 +1,29 @@
 import { useState } from "react";
 
-export default function Penguin({ size = 120 }) {
+export default function Penguin({ size = 120, festive = false }) {
   const [state] = useState(() =>
     Math.random() < 0.5 ? "sleeping" : "frustrated"
   );
 
   return (
-    <div className="penguin-wrap" title={state === "sleeping" ? "zzz..." : "why won't it compile"}>
+    <div
+      className="penguin-wrap"
+      title={
+        state === "sleeping"
+          ? festive ? "zzz... dreaming of snow" : "zzz..."
+          : festive ? "why won't it compile, it's the holidays" : "why won't it compile"
+      }
+    >
       {state === "sleeping" ? (
-        <Sleeping size={size} />
+        <Sleeping size={size} festive={festive} />
       ) : (
-        <Frustrated size={size} />
+        <Frustrated size={size} festive={festive} />
       )}
     </div>
   );
 }
 
-function Sleeping({ size }) {
+function Sleeping({ size, festive }) {
   return (
     <svg width={size} height={size} viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
       {/* ZZZ */}
@@ -49,6 +56,9 @@ function Sleeping({ size }) {
       {/* Beak — small triangle */}
       <polygon points="50,46 46,50 54,50" fill="#f59e0b" />
 
+      {festive && <Scarf y={57} tail={13} />}
+      {festive && <SantaHat headTop={18} tip={-1} />}
+
       {/* Feet */}
       <ellipse cx="40" cy="97" rx="10" ry="4" fill="#f59e0b" />
       <ellipse cx="60" cy="97" rx="10" ry="4" fill="#f59e0b" />
@@ -64,7 +74,7 @@ function Sleeping({ size }) {
   );
 }
 
-function Frustrated({ size }) {
+function Frustrated({ size, festive }) {
   return (
     <svg width={size} height={size} viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
       {/* Steam lines */}
@@ -105,6 +115,9 @@ function Frustrated({ size }) {
       <polygon points="50,43 46,48 54,48" fill="#f59e0b" />
       <line x1="46" y1="48" x2="54" y2="48" stroke="#d97706" strokeWidth="1.5" />
 
+      {festive && <Scarf y={55} tail={10} />}
+      {festive && <SantaHat headTop={16} tip={1} />}
+
       {/* Laptop — screen lid */}
       <rect x="30" y="68" width="40" height="21" rx="2" fill="#2a2a3e" />
       {/* Screen bezel */}
@@ -132,5 +145,40 @@ function Frustrated({ size }) {
       <ellipse cx="40" cy="97" rx="8" ry="3" fill="#f59e0b" />
       <ellipse cx="60" cy="97" rx="8" ry="3" fill="#f59e0b" />
     </svg>
+  );
+}
+
+// Santa hat sitting on the head. `tip` = -1 flops left, 1 flops right (away from the zzz / steam).
+function SantaHat({ headTop, tip }) {
+  const brimY = headTop + 4;
+  const tipX = 50 + tip * 22;
+  const tipY = headTop - 6;
+  return (
+    <g>
+      <path
+        d={`M35 ${brimY} Q${50 + tip * 4} ${headTop - 14} ${tipX} ${tipY} Q${50 + tip * 10} ${headTop - 2} 65 ${brimY} Z`}
+        fill="#dc2626"
+      />
+      <path
+        d={`M40 ${brimY - 2} Q${50 + tip * 3} ${headTop - 9} ${50 + tip * 14} ${headTop - 6}`}
+        stroke="#b91c1c" strokeWidth="2" fill="none" strokeLinecap="round" opacity="0.7"
+      />
+      <rect x="32" y={brimY - 1} width="36" height="7" rx="3.5" fill="#f8fafc" />
+      <circle cx={tipX} cy={tipY} r="4" fill="#f8fafc" />
+    </g>
+  );
+}
+
+// Striped scarf around the neck with a short tail hanging down.
+function Scarf({ y, tail }) {
+  return (
+    <g>
+      <rect x="33" y={y - 3.5} width="34" height="7" rx="3.5" fill="#dc2626" />
+      <rect x="57" y={y} width="7" height={tail} rx="2" fill="#dc2626" transform={`rotate(-8 60 ${y})`} />
+      <line x1="40" y1={y - 3.5} x2="40" y2={y + 3.5} stroke="#f8fafc" strokeWidth="1.6" opacity="0.85" />
+      <line x1="48" y1={y - 3.5} x2="48" y2={y + 3.5} stroke="#f8fafc" strokeWidth="1.6" opacity="0.85" />
+      <line x1="56" y1={y - 3.5} x2="56" y2={y + 3.5} stroke="#f8fafc" strokeWidth="1.6" opacity="0.85" />
+      <line x1="58" y1={y + tail - 2} x2="64" y2={y + tail - 3} stroke="#f8fafc" strokeWidth="1.6" opacity="0.85" />
+    </g>
   );
 }

@@ -1,11 +1,25 @@
 import { Link } from "react-router-dom";
 import Penguin from "../components/Penguin";
+import Snowfall from "../components/Snowfall";
+import { isHolidaySeason } from "../holiday";
+
+const LIGHTS = 9;
 
 export default function Landing() {
+  const festive = isHolidaySeason();
   return (
-    <div className="landing">
+    <div className={`landing${festive ? " festive" : ""}`}>
+      {festive && <Snowfall />}
       <div className="hero">
         <div className="hero-text">
+          {festive && (
+            <div className="fairy-lights" aria-hidden="true">
+              {Array.from({ length: LIGHTS }, (_, i) => (
+                <span key={i} className="bulb" style={{ animationDelay: `${(i % 3) * 0.6}s` }} />
+              ))}
+            </div>
+          )}
+          {festive && <p className="holiday-greeting">Happy holidays, and a curious new year</p>}
           <img src="/me.jpg" alt="Shishira Nataraj" className="avatar" />
           <h1>
             turbo<span className="accent">brain</span>.me
@@ -36,6 +50,7 @@ export default function Landing() {
             <span>Clear communicator</span>
             <span>Bass guitar beginner</span>
             <span>Midnight rabbit holes</span>
+            {festive && <span className="festive-chip">Holiday cooking experiments</span>}
           </div>
           <div className="hero-links">
             <Link to="/blog" className="btn">
@@ -48,11 +63,11 @@ export default function Landing() {
           <p className="connect-cta">
             Let's connect over{" "}
             <a href="mailto:shishira@turbobrain.me">mail</a>
-            {" "}or a coffee.
+            {" "}or a {festive ? "hot chocolate" : "coffee"}.
           </p>
         </div>
         <div className="hero-mascot">
-          <Penguin size={150} />
+          <Penguin size={150} festive={festive} />
         </div>
       </div>
     </div>

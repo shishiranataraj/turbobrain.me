@@ -243,6 +243,105 @@ button:disabled {
   color: var(--text-dim);
 }
 
+/* === Holiday theme (Dec 1 - Jan 6, see holiday.js) === */
+.landing.festive {
+  position: relative;
+}
+
+.snowfall {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.snowflake {
+  position: absolute;
+  top: -10px;
+  border-radius: 50%;
+  background: #f8fafc;
+  box-shadow: 0 0 6px rgba(248, 250, 252, 0.6);
+  animation-name: snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes snow-fall {
+  from { transform: translate3d(0, -10px, 0); }
+  to   { transform: translate3d(var(--drift, 0px), 105vh, 0); }
+}
+
+.landing.festive .hero {
+  position: relative;
+  z-index: 1;
+}
+
+.fairy-lights {
+  display: flex;
+  justify-content: center;
+  gap: 1.1rem;
+  margin-bottom: 0.9rem;
+  padding-top: 0.35rem;
+  position: relative;
+}
+
+.fairy-lights::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: min(260px, 80%);
+  height: 10px;
+  transform: translateX(-50%);
+  border-bottom: 1px solid #3f3f5a;
+  border-radius: 0 0 50% 50%;
+}
+
+.bulb {
+  position: relative;
+  width: 8px;
+  height: 11px;
+  border-radius: 50% 50% 45% 45%;
+  background: var(--bulb, #f59e0b);
+  box-shadow: 0 0 8px var(--bulb, #f59e0b);
+  animation: bulb-twinkle 1.8s ease-in-out infinite;
+}
+
+.bulb:nth-child(3n + 1) { --bulb: #f59e0b; }
+.bulb:nth-child(3n + 2) { --bulb: #a78bfa; }
+.bulb:nth-child(3n + 3) { --bulb: #34d399; }
+.bulb:nth-child(odd) { top: 3px; }
+
+@keyframes bulb-twinkle {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.35; box-shadow: none; }
+}
+
+.holiday-greeting {
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: #c4b5fd;
+  margin-bottom: 1rem;
+}
+
+.landing.festive .avatar {
+  border-color: transparent;
+  background:
+    linear-gradient(var(--bg), var(--bg)) padding-box,
+    linear-gradient(135deg, #dc2626, #7c3aed, #34d399) border-box;
+}
+
+.fun-facts .festive-chip {
+  border-color: rgba(220, 38, 38, 0.5);
+  color: #fca5a5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowfall { display: none; }
+  .bulb { animation: none; }
+}
+
 /* === Blog === */
 .post-list {
   display: flex;
